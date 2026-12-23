@@ -36,7 +36,7 @@ def main():
 	    "Theater": {"North": "Dining Hall", "East": "Backstage", "Item": "Lucy"},
 	    "Backstage": {"Item": "Guardian!"}
     }
-    ```
+```
 
 - Main input validation, duplicate prevention & win/loss validation system:
 
