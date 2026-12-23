@@ -38,30 +38,30 @@ def main():
     }
     ```
 
-    - Main input validation, duplicate prevention & win/loss validation system:
+- Main input validation, duplicate prevention & win/loss validation system:
 
-    ```sql
-            if len(words) < 2:
-            print("Invalid input!")
-        else:
-            command = words[0].lower()
-            target_direction = " ".join(words[1:]).capitalize()
+```sql
+    if len(words) < 2:
+        print("Invalid input!")
+    else:
+        command = words[0].lower()
+        target_direction = " ".join(words[1:]).capitalize()
 
-            if command == "go":
-                if target_direction in rooms[current_room]:
-                    current_room = rooms[current_room][target_direction]
-                else:
-                    print("You can't go that way!")
-
-            elif command == "get":
-                if rooms[current_room]["Item"] is not None and target_direction == rooms[current_room]["Item"]:
-                    if target_direction in inventory:
-                        print(f"You already have {target_direction} in your inventory")
-                    else:
-                        inventory.append(target_direction)
-                        print(f"{target_direction} retrieved!")
-                else:
-                    print(f"Can't get {target_direction}!")
+        if command == "go":
+            if target_direction in rooms[current_room]:
+                current_room = rooms[current_room][target_direction]
             else:
-                print("Invalid command!")
+                print("You can't go that way!")
+
+        elif command == "get":
+            if rooms[current_room]["Item"] is not None and target_direction == rooms[current_room]["Item"]:
+                if target_direction in inventory:
+                    print(f"You already have {target_direction} in your inventory")
+                else:
+                    inventory.append(target_direction)
+                    print(f"{target_direction} retrieved!")
+            else:
+                print(f"Can't get {target_direction}!")
+        else:
+            print("Invalid command!")
 ```
